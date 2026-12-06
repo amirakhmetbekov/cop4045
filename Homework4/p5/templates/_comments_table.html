@@ -1,0 +1,30 @@
+<div class="table-wrap">
+    <table class="comments-table">
+        <thead>
+            <tr>
+                <th scope="col">Author</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col">Comment</th>
+                <th scope="col">Hashtags</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments %}
+                <tr>
+                    <td class="author-cell">{{ comment.author }}</td>
+                    <td>{{ comment.date }}</td>
+                    <td>{{ comment.time[:8] }}</td>
+                    <td class="comment-cell">{{ comment.comment }}</td>
+                    <td>
+                        <div class="hashtag-list">
+                            {% for hashtag in comment.hashtags.split(',') if hashtag.strip() %}
+                                <span class="hashtag">{{ hashtag.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

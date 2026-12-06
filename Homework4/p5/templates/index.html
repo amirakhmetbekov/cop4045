@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Comment Board{% endblock %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">A place for your thoughts</p>
+        <h1>Share something with the community.</h1>
+        <p>Post a comment, add hashtags, and join the conversation.</p>
+    </section>
+
+    <div class="top-grid">
+        <section class="card form-card">
+            <h2>Write a comment</h2>
+            {% if error %}
+                <p class="form-error" role="alert">{{ error }}</p>
+            {% endif %}
+            <form action="{{ url_for('index') }}" method="post" class="stacked-form">
+                <label for="author">Your name</label>
+                <input id="author" name="author" type="text" value="{{ name }}" required>
+
+                <label for="hashtags">Hashtags</label>
+                <input id="hashtags" name="hashtags" type="text" placeholder="#python, #flask">
+                <p class="field-hint">Add one or more tags. Hashtags in your comment are also saved.</p>
+
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" rows="4" placeholder="What would you like to share?" required></textarea>
+                <button class="button button-primary" type="submit">Publish comment</button>
+            </form>
+        </section>
+
+        <section class="card form-card">
+            <h2>Find a comment</h2>
+            <p class="card-description">Search by a word, hashtag, or author.</p>
+            <form action="{{ url_for('search') }}" method="get" class="stacked-form">
+                <label for="search-query">Search text</label>
+                <input id="search-query" name="q" type="search" placeholder="Try #python or a keyword">
+
+                <label for="search-author">Author</label>
+                <input id="search-author" name="author" type="text" placeholder="Author name">
+                <button class="button button-secondary" type="submit">Search comments</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="card comments-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">The latest</p>
+                <h2>Recent comments</h2>
+            </div>
+        </div>
+        {% if comments %}
+            {% include "_comments_table.html" %}
+        {% else %}
+            <p class="empty-state">No comments yet. Be the first to share something!</p>
+        {% endif %}
+    </section>
+{% endblock %}
